@@ -52,3 +52,20 @@ If you are configuring the software yourself, then start by installing [GNU Cobo
 
 ### Notes
 
+The precompiler recognizes certain keywords and substitutes test code, so that you need not code a lot of boilerplate code manually.
+
+TESTSUITE - Provides a description for a series of test cases. The description is echoed in the output from the test run.
+
+MOCK - declares a mock. Current version doesn't do anything with mocks. As a first step, the precompiler recognizes the MOCK keyword.
+
+BEFORE-EACH, AFTER-EACH - the precompiler copies these statements into paragraphs that are performed at the start and end of each test case.
+
+TESTCASE - identifies a test case. The description is echoed in the output of the test run.
+
+The precompiler ignores Cobol-style comment lines.
+
+## Automated integration testing is out of scope
+
+The framework doesn't address the case when we want to test a single step (executing a Cobol program) from a jobstream. It turns out to be fairly straightforward to set up test jobstreams using IBM utilities, in particular [SuperC](http://www-01.ibm.com/support/knowledgecenter/SSLTBW_2.1.0/com.ibm.zos.v2r1.f54u200/chap8.htm). This enables us to test single job steps in isolation on-platform.
+
+If you need to automate the same level of testing off-platform, you can create fake input files and &quot;expected&quot; output files for your program, and then write a test script that populates the files appropriately, executes your program, and compares the actual and expected output files. You can use a ```diff``` utility or roll your own compare program or script. So, there's no need for a special framework to support functional testing.
