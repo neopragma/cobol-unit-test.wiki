@@ -21,9 +21,3 @@ clone https://github.com/neopragma/cobol-unit-test
 ```
 
 If you are configuring the software yourself, then start by installing [GNU Cobol](http://sourceforge.net/projects/open-cobol/). I haven't set this up on any other platforms, so I can't help you with configuration issues that may arise. Ultimately you need GNU Cobol installed and then you can clone the repo.
-
-## [Project context](https://github.com/neopragma/cobol-unit-test/wiki/Project-context)
-
-Some explanation of differences between Cobol and other programming languages and how those differences influenced design decisions for the Cobol unit testing framework.
-
-
