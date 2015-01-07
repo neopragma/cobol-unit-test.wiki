@@ -11,3 +11,15 @@ Welcome to the cobol-unit-test wiki!
 * Support CICS programs.
 * Support called subprograms.
 
+## Setup
+
+If you are loading this on a system configured using https://github.com/neopragma/provision-cobol-dev-ubuntu, then clone this repo as follows:
+
+```shell
+cd ~/projects
+clone https://github.com/neopragma/cobol-unit-test
+```
+
+If you are configuring the software yourself, then start by installing [GNU Cobol](http://sourceforge.net/projects/open-cobol/). I haven't set this up on any other platforms, so I can't help you with configuration issues that may arise. Ultimately you need GNU Cobol installed and then you can clone the repo.
+
+
