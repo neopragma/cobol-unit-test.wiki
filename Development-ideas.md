@@ -10,19 +10,21 @@ It's pretty easy to set up integration tests without any need for an additional 
 
 The precompiler recognizes the keyword EXPECT and substitutes code to perform a standard paragraph, UT-ASSERT-EQUAL, that compares the actual and expected values. Additional variants of EXPECT may be supported in future versions.
 
-Example:
+For example, when the precompiler encounters this statement:
 
 ```
            EXPECT WS-RESULT-FIELD TO BE 'DESIRED VALUE'
 ```
 
-is converted to:
+it substitutes the following source statements:
 
 ```
            MOVE WS-RESULT-FIELD TO UT-ACTUAL
            MOVE 'DESIRED VALUE' TO UT-EXPECTED
            PERFORM UT-ASSERT-EQUAL
 ```
+
+The UT-ASSERT-EQUAL paragraph is included in the test program by the precompiler.
 
 * Must support both batch mode and CICS cobol.
 
