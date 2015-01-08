@@ -1,5 +1,3 @@
-## Alternative products
-
 ### COBOL UNIT
 
 This is an open source project that appears to have changed ownership at least a couple of times. There are no files to download from SourceForge, so we could assess the product only by reading its documentation. It appears to be designed to test entire Cobol programs that are written as callable subprograms. It is necessary to call the program under test, passing arguments to it, and then to check the returned values. To assert results, one must call the COBOL UNIT framework to ask it to perform assertions. The available assertions are equality for character data and equality for numeric data. Apparently, that's all it can do. Looks pretty clunky to use. It's unclear how active the project is. 
