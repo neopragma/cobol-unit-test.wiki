@@ -1,5 +1,3 @@
-## Development ideas
-
 In March, 2011, one Paul Russell posted [a question on stackoverflow](http://stackoverflow.com/questions/5502850/is-there-a-workable-approach-to-use-test-driven-development-in-a-cobol-applicati) inquiring about practical unit testing tools for mainframe Cobol applications. He proposed a list of functional requirements for such a tool. We think his list of requirements is excellent. Here is his list, with our comments relating the requirements to this project.
 
 * Must allow an integration test to exercise an entire cobol program.
