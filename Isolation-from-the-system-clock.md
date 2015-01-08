@@ -1,5 +1,3 @@
-## Isolation from the system clock
-
 There is often a need to set up test cases that depend on a specific date and time. When the code under test obtains the current date and time from the system, these tests are fragile because the date and time values will be different in each run. We need a way to set a specific system date and time so that the test cases will be repeatable. This is true for all programming languages, and is not a unique issue for testing Cobol programs.
 
 For any programming language, it is common practice to refactor the production code so that it is possible to inject a specific date and time for the purpose of automated testing. We can do the same with Cobol programs.
