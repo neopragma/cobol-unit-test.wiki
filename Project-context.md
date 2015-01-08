@@ -1,5 +1,3 @@
-## Project context
-
 People might argue that we can use Cobol differently than we do in this project. Here is some context to explain why we aren't doing so.
 
 ### We're not talking about Object Cobol
