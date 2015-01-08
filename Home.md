@@ -62,6 +62,8 @@ BEFORE-EACH, AFTER-EACH - the precompiler copies these statements into paragraph
 
 TESTCASE - identifies a test case. The description is echoed in the output of the test run.
 
+EXPECT - asserts an expected result. Current version only supports an equality check for PIC X items. 
+
 The precompiler ignores Cobol-style comment lines.
 
 ## Automated integration testing is out of scope
