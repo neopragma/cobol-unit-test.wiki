@@ -48,7 +48,7 @@ One of the design goals of this project is to leave the production code complete
 
 * Should offer a typical test to production code ratio of circa 1:1 (i.e. writing tests shouldn't multiply the amount of code written by so much that the overall cost of maintenance goes up instead of down)
 
-The test to production code ratio is up to the developer, and is not a feature of the testing framework (for _any_ testing framework). In general, people do write more test code than production code because there must be one test case for each path through any given routine. A ratio of 1:1 could be a red flag indicating inadequate test coverage, but this is contextual.
+The test to production code ratio is up to the developer, and is not a feature of the testing framework (for _any_ testing framework). In general, people do write more test code than production code because there must be one test case for each path through any given routine. A ratio of 1:1 _could_ be a red flag indicating inadequate test coverage, but this is contextual.
 
 * Should not require COBOL developers to learn another programming language, unless this conflicts directly with the above requirement.
 
