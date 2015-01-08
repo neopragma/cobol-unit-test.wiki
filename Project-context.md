@@ -80,9 +80,9 @@ and so on using any object-oriented language. To do the same thing with Cobol, y
       . . .
 WORKING-STORAGE SECTION.
    01  TEST-STRING                      PIC X(30)
-       VALUE 'green eggs and ham'.
+       VALUE 'John Smith'.
    01  SEARCH-STRING                    PIC X(05)
-       VALUE 'green'.
+       VALUE 'Sm'.
    01  MATCH-COUNT                      PIC 9.
        . . .
    PROCEDURE DIVISION.
