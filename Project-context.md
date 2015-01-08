@@ -74,7 +74,27 @@ or the following Smalltalk code
     result := name includesString: "Sm"
 ```
 
-and so on using any object-oriented language. To do the same thing with Cobol, you'd have to write a small routine to iterate over the field and look for the substring.
+and so on using any object-oriented language. To do the same thing with Cobol, you have to use a non-object-oriented approach such as the INSPECT verb:
+
+```
+      . . .
+WORKING-STORAGE SECTION.
+   01  TEST-STRING                      PIC X(30)
+       VALUE 'green eggs and ham'.
+   01  SEARCH-STRING                    PIC X(05)
+       VALUE 'green'.
+   01  MATCH-COUNT                      PIC 9.
+       . . .
+   PROCEDURE DIVISION.
+       . . .
+
+       MOVE ZERO TO MATCH-COUNT 
+       INSPECT TEST-STRING TALLYING MATCH-COUNT
+           FOR ALL SEARCH-STRING.
+       . . .
+```
+
+The difference is that the INSPECT verb does not "belong" to TEST-STRING, while the Java ```String``` class defines a ```contains``` method that is specific to String objects.
 
 The Cobol Data Division entry with the label ```PHONE-NUMBER``` doesn't know what character-type data is and doesn't know what a "phone number" is. There's no such thing as ```PHONE-NUMBER.INCLUDES```. It's just an offset and length of a chunk of memory that has been allocated to the program. You can declare it as PIC X but nothing prevents your moving numerical or binary data into it. You can move too much data into it and overwrite whatever happens to follow it in memory. There's almost no built-in protection against populating a field with invalid data, and very little built-in support for manipulating data values.
 
