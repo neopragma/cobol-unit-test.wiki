@@ -1,0 +1,35 @@
+## Alternative products
+
+### COBOL UNIT
+
+This is an open source project that appears to have changed ownership at least a couple of times. There are no files to download from SourceForge, so we could assess the product only by reading its documentation. It appears to be designed to test entire Cobol programs that are written as callable subprograms. It is necessary to call the program under test, passing arguments to it, and then to check the returned values. To assert results, one must call the COBOL UNIT framework to ask it to perform assertions. The available assertions are equality for character data and equality for numeric data. Apparently, that's all it can do. Looks pretty clunky to use. It's unclear how active the project is. 
+
+Links
+
+* [COBOL UNIT at SourceForge](http://cobolunit.sourceforge.net/)
+* [COBOL UNIT at Google Sites](https://sites.google.com/site/cobolunit/)
+* [Tutorial on Google Code](https://sites.google.com/site/cobolunit/)
+
+### Z390 Portable Mainframe Assembler and Emulator
+
+This is an open source project maintained by a group of extremely knowledgeable, long-time mainframe experts. The emulator is written in Java, and emulates the machine instruction set. The assembler is very good. Unfortunately, the zCOBOL support is not fully baked, and proved to be unsuitable for our needs. 
+
+The emulator project team ultimately wants to have working versions of CICS and working VSAM support as well as full support for zCOBOL and assembly language programming. Our goal is not to have these zOS facilities actually working under emulation, but rather to mock or stub them to enable isolated unit testing. To achieve seamless compatibility between on-platform and off-platform environments, the emulator seemed to be a good choice as the base platform for the unit test framework. This didn't prove out, however. We switched to GNU Cobol. But this is still a very interesting project in its own right. In fact, we used it to build [a unit test framework for mainframe assembly language](https://github.com/neopragma/z390-assembly-unit-test). Great fun. Probably a limited market.
+
+Links
+
+* [Z390 Portable Mainframe Assembler and Emulator](www.z390.org)
+
+### Enterprise-class tools
+
+IBM's Rational Development and Test Environment (RD&T) comprises a very interesting and useful collection of tools built by IBM and/or acquired through purchases. The environment can support any sort of manual or automated testing from the integration level upward, and has facilities for virtualizing a range of services such as MQ Series queues, CICS LINKs, VSAM accesses, and DB2 calls. 
+
+* [Rational Development and Test Environment](http://www-03.ibm.com/software/products/en/ratideveandtestenviforsystz)
+
+Compuware's Hiperstation is another enterprise-class alternative that supports integration and performance test automation. It also offers some security-related test features. 
+
+* [Compuware Hiperstation](http://www.compuware.com/en_us/mainframe-solutions/products/hiperstation-automated-mainframe-testing.html)
+
+* [CA Technologies LISA](http://www.ca.com/us/~/media/Files/ProductBriefs/ITKO-CALISA-ServiceVirtualization-DS-Feb2012.PDF)
+
+These tools, and possibly others competing in the same space, are useful for large-scale automated testing - system testing, integration testing, end-to-end functional testing, etc. Our goal in this project is to support fine-grained unit testing for Cobol, as well as enabling developers to work off-platform with no network dependencies. Enterprise-class tools are designed to operate within an IT shop. They do not operate in an isolated mode that a developer could use on his/her laptop.
