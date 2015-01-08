@@ -10,6 +10,20 @@ It's pretty easy to set up integration tests without any need for an additional 
 
 The precompiler recognizes the keyword EXPECT and substitutes code to perform a standard paragraph, UT-ASSERT-EQUAL, that compares the actual and expected values. Additional variants of EXPECT may be supported in future versions.
 
+Example:
+
+```
+           EXPECT WS-RESULT-FIELD TO BE 'DESIRED VALUE'
+```
+
+is converted to:
+
+```
+           MOVE WS-RESULT-FIELD TO UT-ACTUAL
+           MOVE 'DESIRED VALUE' TO UT-EXPECTED
+           PERFORM UT-ASSERT-EQUAL
+```
+
 * Must support both batch mode and CICS cobol.
 
 We are beginning to build support for mocking external resources such as files, EXEC CICS commands, and EXEC SQL commands. The functionality is at a very early stage of development and isn't usable yet. The mocking mechanism will work for batch and CICS programs, allowing unit tests to run without any dependencies on VSAM, CICS, or DB2.
