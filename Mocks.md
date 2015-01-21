@@ -1,3 +1,5 @@
+Unit testing frameworks are often complemented by libraries that support stubbing and mocking. In object-oriented languages, we are interested in mocking method calls on objects that collaborate with the code under test. For non-object-oriented mainframe Cobol, we are interested in mocking the behavior of interactions with external resources such as files, subprograms, and runtime facilities such as CICS. The concept is similar, but the details are different.
+
 The intent is to support mocks for the following types of external references:
 
 * Files (batch) - current support is very basic
