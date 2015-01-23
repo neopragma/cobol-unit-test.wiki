@@ -33,28 +33,4 @@ It can mock this:
     END-READ    
 ```
 
-* It should automatically mock OPEN and CLOSE statements for any file that has other mocks specified; it currently handles only the statement that it has just found.
-
-We want you to be able to do this:
-
-```
-    MOCK INPUT-FILE
-        ON READ RECORD IS 'FAKERECORD1234567890'
-    END-MOCK
-```
-
-...but for now you have to do this:
-
-```
-    MOCK INPUT-FILE
-        ON OPEN STATUS IS OK
-    END-MOCK
-    MOCK INPUT-FILE
-        ON CLOSE STATUS IS OK
-    END-MOCK
-    MOCK INPUT-FILE
-        ON READ RECORD IS 'FAKERECORD1234567890'
-    END-MOCK
-```
-
 Watch this space for updates.
