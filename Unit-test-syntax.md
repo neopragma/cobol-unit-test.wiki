@@ -84,6 +84,29 @@ Example:
 
 ```
     TESTCASE 'It calculates the extended price for a line item'
+
+   * Fake out the read from the input file
+    MOCK FILE INPUT-FILE
+        ON READ RECORD IS WS-TEMP-RECORD
+    END-MOCK
+
+   * Fake out the write to the transaction log file
+    MOCK FILE TRANSACTION-LOG
+        ON WRITE STATUS IS OK
+    END-MOCK
+
+   * Set the preconditions for the test case
+    MOVE 'the values I want' TO WS-TEMP-RECORD
+    MOVE ZERO TO WS-COUNTER
+    SET ACCOUNT-STATUS-OVERDRAWN TO TRUE
+
+   * Invoke the paragraph to be tested
+    PERFORM 3500-FUNDS-TRANSFER
+
+   * Assert the expected results
+    EXPECT TRANSACTION-RESPONSE TO BE 'DENIED'
+    EXPECT RESPONSE-REASON-CODE TO BE '129'
+    VERIFY FILE TRANSACTION-LOG WRITE HAPPENED ONCE
 ```
 
 #### TESTSUITE
