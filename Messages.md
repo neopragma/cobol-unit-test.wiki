@@ -65,4 +65,40 @@ A VERIFY specification in the UTESTS file (unit test definitions) is formatted i
 
 A test case specifies a mock for a file that is not defined in the batch Cobol program under test. This is a warning-level message because this condition is normal when the developer is using test-first development. However, it can also be caused by mis-keying the filename in a MOCK specification.
 
+```
+010-E CONFIGURATION FILE UTSTCFG NOT FOUND            
 
+```
+
+UTSTCFG is the external name of the configuration file for the unit testing framework. The message means the file was not found on OPEN. The OPEN statement returned FILE STATUS 35.
+
+```
+011-E CONFIGURATION FILE UTSTCFG CAN'T BE OPENED FOR INPUT
+```
+
+UTSTCFG is the external name of the configuration file for the unit testing framework. The message means the precompiler does not have 'read' permission on the file. The OPEN statement returned FILE STATUS 37.
+
+```
+012-E CONFIGURATION FILE UTSTCFG STATUS nn ON operation
+```
+
+UTSTCFG is the external name of the configuration file for the unit testing framework. The message means an I/O statement returned an unexpected FILE STATUS code.
+
+```
+013-E TEST SOURCE FILE TESTPRG NOT FOUND            
+
+```
+
+TESTPRG is the external name of the test file that contains the original source plus the unit tests. The message means the file was not found on OPEN. The OPEN statement returned FILE STATUS 35.
+
+```
+014-E TEST SOURCE FILE TESTPRG CAN'T BE OPENED FOR OUTPUT
+```
+
+TESTPRG is the external name of the test file that contains the original source plus the unit tests. The message means the precompiler does not have 'write' permission on the file. The OPEN statement returned FILE STATUS 37.
+
+```
+015-E TEST SOURCE FILE TESTPRG STATUS nn ON operation
+```
+
+TESTPRG is the external name of the test file that contains the original source plus the unit tests. The message means an I/O statement returned an unexpected FILE STATUS code.
