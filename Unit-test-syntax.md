@@ -83,7 +83,7 @@ Marks the beginning of a test case and provides a description for the test case.
 Example:
 
 ```
-    TESTCASE 'It calculates the extended price for a line item'
+    TESTCASE 'It doesn''t allow funds transfer from an overdrawn account'
 
    * Fake out the read from the input file
     MOCK FILE INPUT-FILE
