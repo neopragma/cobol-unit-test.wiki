@@ -17,7 +17,7 @@ TESTCASE 'description'
     MOCK ... END-MOCK
     _Cobol statements_
     EXPECT fieldname TO BE value
-    VERIFY mock HAPPENED n TIMES | VERIFY mock HAPPENED ONCE | VERIFY mock NEVER HAPPENED
+    VERIFY mock [HAPPENED n TIMES | HAPPENED ONCE | NEVER HAPPENED]
 
 TESTCASE 'description'
     etc.
