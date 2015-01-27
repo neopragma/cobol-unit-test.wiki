@@ -56,9 +56,11 @@ Example:
 
 Assert a result.
 
-Example:
+Examples:
 ```
     EXPECT WS-ACCOUNT-STATUS TO BE 'ACTIVE'
+    EXPECT WS-SALE-AMT TO BE NUMERIC 123.45
+    EXPECT WS-88-LEVEL-ITEM TO BE FALSE
 ```
 
 #### MOCK
