@@ -104,3 +104,11 @@ TESTPRG is the external name of the test file that contains the original source 
 ```
 
 TESTPRG is the external name of the test file that contains the original source plus the unit tests. The message means an I/O statement returned an unexpected FILE STATUS code.
+
+```
+016-E UNABLE TO PARSE EXPECT STATEMENT (UNIT TEST FILE UTESTS)
+SYNTAX IS:
+    EXPECT [actual] TO BE [expected]
+```
+
+An EXPECT specification in the UTESTS file (unit test definitions) is formatted incorrectly.
