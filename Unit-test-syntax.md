@@ -64,9 +64,22 @@ Examples:
     EXPECT WS-88-LEVEL-ITEM TO BE FALSE
 ```
 
+#### IGNORE
+
+Ignore the following TESTCASE.
+
+Example:
+
+```
+    IGNORE
+    TESTCASE 'This is a test case'
+    MOVE SOMETHING TO SOMEWHERE.
+    EXPECT SOMETHING-ELSE TO BE 'OK'
+```
+
 #### MOCK
 
-Declare a mock for an external resource.
+Declare mock behavior for an external resource.
 
 Examples:
 
