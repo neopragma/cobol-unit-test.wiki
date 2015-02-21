@@ -11,12 +11,36 @@ Generally a mock can do a couple of things - it can return a specified value whe
     VERIFY FILE MY-FILE READ HAPPENED ONCE
 ```
 
+The framework also supports mocking the behavior of CICS commands. For example:
+
+```
+    MOCK CICS READ 
+        DATASET('FILENAME') 
+        RIDFLD(WS-KEY) 
+        INTO(WS-RECORD) 
+        LENGTH(256)
+        MOVE 'AAAAABBBBBCCCCCDDDDDEEEEE' TO WS-RECORD
+    END-MOCK
+    . . .
+    EXPECT WS-FIELD-3 TO BE 'CCCCC'
+    VERIFY CICS READ 
+        DATASET('FILENAME') HAPPENED ONCE
+        RIDFLD(WS-KEY) 
+        INTO(WS-RECORD) 
+        LENGTH(256)
+    HAPPENED ONCE
+```
+
+
+
+
 The intent of this project is to support mocks for the following types of external references:
 
+* EXEC CICS (CICS) - basic support in place
 * Files (batch) - current support is very basic
+* Paragraphs - not supported yet
 * DB/2 (batch) - not supported yet
 * CALL (batch, CICS) - not supported yet
-* EXEC CICS (CICS) - not supported yet
 * EXEC SQL (CICS) - not supported yet
 
 The current version has rudimentary support for mocking batch file operations. Limitations:
