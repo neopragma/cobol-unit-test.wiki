@@ -20,6 +20,8 @@ The emulator project team ultimately wants to have working versions of CICS and 
 
 Unix System Services (USS) is an integral part of zOS. It is a certified UNIX implementation, and enables us to use Unix and traditional mainframe tools together. IBM provides an implementation of the Java language on this platform. You can install any Java jars in the USS environment and use them. This means you could install JUnit on the mainframe. IBM-supplied jars provide access to mainframe resources such as VSAM and DB2, so you can write JUnit tests that exercise any mainframe program and manipulate any mainframe resources. This does not quite provide the fine-grained level of testing of Cobol programs as it would do for Java programs. Because it runs on-platform, running a large number of test cases under USS may potentially affect other workloads on the machine.
 
+In addition, the majority of Cobol programmers never look at the USS "side" of the machine, although they have access to it by default. To them, it is a strange and foreign thing. They are unlikely to make much use of it to support automated testing of Cobol applications, because doing so requires a person to be pretty familiar with Java as well as Cobol, and with Unix as well as MVS. "Extra" work is required to make this approach viable.
+
 * [IBM Unix System Services](http://www-03.ibm.com/systems/z/os/zos/features/unix/)
 
 
