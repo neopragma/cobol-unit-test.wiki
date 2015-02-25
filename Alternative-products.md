@@ -30,9 +30,15 @@ In addition, these tools are not designed to enable programmers to work on their
 
 * [Rational Development and Test Environment](http://www-03.ibm.com/software/products/en/ratideveandtestenviforsystz)
 
+#### Compuware
+
 Compuware's Hiperstation is another enterprise-class alternative that supports integration and performance test automation. It also offers some security-related test features. 
 
 * [Compuware Hiperstation](http://www.compuware.com/en_us/mainframe-solutions/products/hiperstation-automated-mainframe-testing.html)
+
+#### Computer Associates
+
+CA Service Virtualization, formerly called LISA, can virtualize many well-known protocols. It is also customizable, so that customers can add support for special protocols. 
 
 * [CA Technologies LISA](http://www.ca.com/us/~/media/Files/ProductBriefs/ITKO-CALISA-ServiceVirtualization-DS-Feb2012.PDF)
 
