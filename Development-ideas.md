@@ -28,7 +28,7 @@ The UT-ASSERT-EQUAL paragraph is included in the test program by the precompiler
 
 * Must support both batch mode and CICS cobol.
 
-We are beginning to build support for mocking external resources such as files, EXEC CICS commands, and EXEC SQL commands. The functionality is at a very early stage of development and isn't usable yet. The mocking mechanism will work for batch and CICS programs, allowing unit tests to run without any dependencies on VSAM, CICS, or DB2.
+The tool currently supports mocking of batch file accesses and EXEC CICS commands. The plan is to add support for mocking CALL statements, PERFORM statements, and EXEC SQL commands. There is also intent to add syntactic sugar, after basic functionality is in place. For example, it would be convenient to write something like RAISE TRANSIDERR instead of MOVE 28 TO DFHEIBRESP. This would also make the test cases more self-describing.
 
 * Should allow a unit test to exercise individual paragraphs within a cobol program by manipulating working storage before/after invoking the code under test.
 
