@@ -20,7 +20,13 @@ Links
 
 ### Enterprise-class tools
 
+#### IBM
+
 IBM's Rational Development and Test Environment (RD&T) comprises a very interesting and useful collection of tools built by IBM and/or acquired through purchases. The environment can support any sort of manual or automated testing from the integration level upward, and has facilities for virtualizing a range of services such as MQ Series queues, CICS LINKs, VSAM accesses, and DB2 calls. 
+
+This toolset includes a unit testing framework called zUnit, based on the xUnit architecture familiar to Java, C#, Python, and Smalltalk developers. While zUnit is a good implementation of xUnit for zOS, there are a couple of issues with it. First, the xUnit approach is intuitive to object-oriented programmers, but is foreign to mainframe programmers who are accustomed to procedural languages. Second, in order to force-fit the xUnit architecture into the zOS world, the developer must write four programs just to implement a unit test case. The programs set entry point addresses and manipulate an arcane set of function arguments. The framework, in turn, calls the test programs at certain points. The result is test code whose purpose is not immediately obvious, and a tool that many would find too cumbersome to be valuable. To their credit, IBM are attempting to mitigate the difficulty of using zUnit by developing GUI-based wizards that hide some of the underlying complexity of the framework. The downside of this approach is that the need for a special IDE and GUI-based wizards adds even more complexity to the tool.
+
+In addition, these tools are not designed to enable programmers to work on their code in isolation. They require connectivity to servers, such as an RD&T server and possibly a Greenhat server to support service virtualization. 
 
 * [Rational Development and Test Environment](http://www-03.ibm.com/software/products/en/ratideveandtestenviforsystz)
 
