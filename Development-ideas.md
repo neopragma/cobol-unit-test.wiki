@@ -54,7 +54,7 @@ The test to production code ratio is up to the developer, and is not a feature o
 
 * Should not require COBOL developers to learn another programming language, unless this conflicts directly with the above requirement.
 
-One of the design goals of this project is to allow unit test code to be written in plain vanilla Cobol. The precompiler inserts code into the test copy of the program under test automatically, so that the developer need not be concerned with the underlying implementation details.
+One of the design goals of this project is to allow unit test code to be written in a DSL that resembles plain vanilla Cobol. We want the syntax for writing test cases to be intuitive and fluid from the point of view of a Cobol programmer. 
 
 * Could support code coverage reporting.
 
