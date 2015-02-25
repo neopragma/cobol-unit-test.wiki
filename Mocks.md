@@ -24,7 +24,7 @@ The framework also supports mocking the behavior of CICS commands. For example:
     . . .
     EXPECT WS-FIELD-3 TO BE 'CCCCC'
     VERIFY CICS READ 
-        DATASET('FILENAME') HAPPENED ONCE
+        DATASET('FILENAME')
         RIDFLD(WS-KEY) 
         INTO(WS-RECORD) 
         LENGTH(256)
