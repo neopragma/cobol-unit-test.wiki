@@ -14,9 +14,14 @@ This is an open source project maintained by a group of extremely knowledgeable,
 
 The emulator project team ultimately wants to have working versions of CICS and working VSAM support as well as full support for zCOBOL and assembly language programming. Our goal is not to have these zOS facilities actually working under emulation, but rather to mock or stub them to enable isolated unit testing. To achieve seamless compatibility between on-platform and off-platform environments, the emulator seemed to be a good choice as the base platform for the unit test framework. This didn't prove out, however. We switched to GNU Cobol. But this is still a very interesting project in its own right. In fact, we used it to build [a unit test framework for mainframe assembly language](https://github.com/neopragma/z390-assembly-unit-test). Great fun. Probably a limited market.
 
-Links
-
 * [Z390 Portable Mainframe Assembler and Emulator](www.z390.org)
+
+### JUnit on zOS Unix System Services
+
+Unix System Services (USS) is an integral part of zOS. It is a certified UNIX implementation, and enables us to use Unix and traditional mainframe tools together. IBM provides an implementation of the Java language on this platform. You can install any Java jars in the USS environment and use them. This means you could install JUnit on the mainframe. IBM-supplied jars provide access to mainframe resources such as VSAM and DB2, so you can write JUnit tests that exercise any mainframe program and manipulate any mainframe resources. This does not quite provide the fine-grained level of testing of Cobol programs as it would do for Java programs. Because it runs on-platform, running a large number of test cases under USS may potentially affect other workloads on the machine.
+
+* [IBM Unix System Services](http://www-03.ibm.com/systems/z/os/zos/features/unix/)
+
 
 ### Enterprise-class tools
 
@@ -24,7 +29,9 @@ Links
 
 IBM's Rational Development and Test Environment (RD&T) comprises a very interesting and useful collection of tools built by IBM and/or acquired through purchases. The environment can support any sort of manual or automated testing from the integration level upward, and has facilities for virtualizing a range of services such as MQ Series queues, CICS LINKs, VSAM accesses, and DB2 calls. 
 
-This toolset includes a unit testing framework called zUnit, based on the xUnit architecture familiar to Java, C#, Python, and Smalltalk developers. While zUnit is a good implementation of xUnit for zOS, there are a couple of issues with it. First, the xUnit approach is intuitive to object-oriented programmers, but is foreign to mainframe programmers who are accustomed to procedural languages. Second, in order to force-fit the xUnit architecture into the zOS world, the developer must write four programs just to implement a unit test case. The programs set entry point addresses and manipulate an arcane set of function arguments. The framework, in turn, calls the test programs at certain points. The result is test code whose purpose is not immediately obvious, and a tool that many would find too cumbersome to be valuable. To their credit, IBM are attempting to mitigate the difficulty of using zUnit by developing GUI-based wizards that hide some of the underlying complexity of the framework. The downside of this approach is that the need for a special IDE and GUI-based wizards adds even more complexity to the tool.
+This toolset includes a unit testing framework called zUnit, based on the xUnit architecture familiar to Java, C#, Python, and Smalltalk developers. While zUnit is a good implementation of xUnit for zOS, there are a few issues with it. First, the xUnit approach is intuitive to object-oriented programmers, but is foreign to mainframe programmers who are accustomed to procedural languages. Cobol programmers may reject the tool because it feels strange to them. The result is likely to be that development teams forego automated unit testing altogether, which defeats the purpose of obtaining the tool.
+
+Second, in order to force-fit the xUnit architecture into the zOS world, IBM implemented different aspects of functionality as separate modules. Test programs call various modules to invoke different functions of the test framework, such as setting up a test, running a test, asserting results, and tearing down a test. Conceptually, these calls are equivalent to calling the functions or methods of any other xUnit-based tool. However, in the zOS environment, structuring test cases around a series of calls is somewhat clumsy. The developer must write four programs just to implement a unit test case. The programs set entry point addresses and manipulate an arcane set of function arguments. The framework, in turn, calls the test programs at certain points. The result is test code whose purpose is not immediately obvious, and a tool that many would find too cumbersome to be valuable. To their credit, IBM are attempting to mitigate the difficulty of using zUnit by developing GUI-based wizards that hide some of the underlying complexity of the framework. The downside of this approach is that the need for a special IDE and GUI-based wizards adds even more complexity to the tool.
 
 In addition, these tools are not designed to enable programmers to work on their code in isolation. They require connectivity to servers, such as an RD&T server and possibly a Greenhat server to support service virtualization. 
 
