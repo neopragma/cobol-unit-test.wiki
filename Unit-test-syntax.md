@@ -83,12 +83,33 @@ Declare mock behavior for an external resource.
 
 Examples:
 
+Mock batch file access
+
 ```
     MOCK FILE INVOICE-FILE 
         ON OPEN STATUS IS OK
     END-MOCK
     MOCK FILE INVOICE-FILE
         ON READ RECORD IS 'ABCDEFGHIJKLMNOP'
+    END-MOCK
+```
+
+Mock CICS commands
+
+```
+    MOCK CICS READ DATASET('FILENAME')
+         INTO(WS-RECORD) LENGTH(WS-RECLEN) RIDFLD(WS-KEY)
+         MOVE 'fakerecord' TO WS-RECORD
+    END-MOCK
+    . . .
+    MOCK CICS DELAY 
+         FOR SECONDS(WS-DELAY-INTERVAL) 
+         REQID('splat')
+    END-MOCK
+    . . .
+   * Simulate TRANSIDERR condition
+    MOCK CICS START TRANSID('TR01')
+         MOVE 28 TO DFHEIBRESP
     END-MOCK
 ```
 
