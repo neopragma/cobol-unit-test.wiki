@@ -10,3 +10,6 @@ Welcome to the cobol-unit-test wiki!
 * [[07. Mocks]]
 * [[08. Project context]]
 * [[09. Alternative products]]
+* [[10. Installation Ubuntu]]
+* [[11. Installation Windows]]
+* [[12. Installation zOS]]
