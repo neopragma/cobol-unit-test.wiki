@@ -8,3 +8,5 @@ Welcome to the cobol-unit-test wiki!
 * [[05. Organizing code to enable unit testing]]
 * [[06. Isolation from the system clock]]
 * [[07. Mocks]]
+* [[08. Project context]]
+* [[09. Alternative products]]
