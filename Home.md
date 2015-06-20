@@ -1,11 +1,12 @@
 Welcome to the cobol-unit-test wiki!
 
 * [[00. Overview]]
+* [[01. Testing and automated checking]]
 * [[02. Syntax]]
 * [[03. Usage guide]]
 * [[04. Messages]]
 * [[05. Development ideas]]
-* [[06. Organizing code to enable unit testing]]
+* [[06. Organizing code to enable unit checking]]
 * [[07. Isolation from the system clock]]
 * [[08. Mocks]]
 * [[09. Project context]]
